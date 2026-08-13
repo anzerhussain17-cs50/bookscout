@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head><title>Books to Scrape — Fixture</title></head>
+<body>
+
+<!-- =====================================================================
+     CATALOG PAGE FIXTURE
+     Simulates one page of the book listing catalogue.
+     Used by: test_parser.py::test_parse_book_links_from_catalog
+====================================================================== -->
+<section id="catalog-fixture">
+  <article class="product_pod">
+    <h3><a href="a-light-in-the-attic_1000/index.html" title="A Light in the Attic">A Light in ...</a></h3>
+    <p class="price_color">£51.77</p>
+    <p class="star-rating Three"></p>
+    <p class="instock availability">In stock</p>
+  </article>
+
+  <article class="product_pod">
+    <h3><a href="tipping-the-velvet_999/index.html" title="Tipping the Velvet">Tipping the ...</a></h3>
+    <p class="price_color">£53.74</p>
+    <p class="star-rating One"></p>
+    <p class="instock availability">In stock</p>
+  </article>
+
+  <!-- Pagination: next page -->
+  <ul class="pager">
+    <li class="next"><a href="page-2.html">next</a></li>
+  </ul>
+</section>
+
+<!-- =====================================================================
+     BOOK DETAIL PAGE FIXTURE
+     Simulates the detail page for a single book.
+     Used by: test_parser.py — detail parsing tests
+====================================================================== -->
+<section id="detail-fixture">
+  <!-- Breadcrumb -->
+  <ul class="breadcrumb">
+    <li><a href="/">Home</a></li>
+    <li><a href="/catalogue/category/books/mystery_3/index.html">Mystery</a></li>
+    <li>Sharp Objects</li>
+  </ul>
+
+  <div class="product_main">
+    <h1>Sharp Objects</h1>
+    <p class="price_color">£47.82</p>
+    <p class="star-rating Four"></p>
+    <p class="availability instock">In stock</p>
+  </div>
+
+  <div id="product_description"></div>
+  <p>A gripping psychological thriller about a journalist who returns to her hometown to cover a series of murders.</p>
+
+  <table class="table table-striped">
+    <tr><th>UPC</th>              <td>a897fe39b1053632</td></tr>
+    <tr><th>Product Type</th>     <td>Books</td></tr>
+    <tr><th>Price (excl. tax)</th><td>£47.82</td></tr>
+    <tr><th>Price (incl. tax)</th><td>£47.82</td></tr>
+    <tr><th>Tax</th>              <td>£0.00</td></tr>
+    <tr><th>Availability</th>     <td>In stock (20 available)</td></tr>
+    <tr><th>Number of reviews</th><td>0</td></tr>
+  </table>
+</section>
+
+<!-- =====================================================================
+     MISSING-FIELDS FIXTURE
+     A deliberately incomplete product_pod for testing graceful fallback.
+====================================================================== -->
+<section id="missing-fixture">
+  <div class="product_main">
+    <h1>Incomplete Book</h1>
+    <!-- No price, no rating, no availability -->
+  </div>
+  <!-- No product_description div -->
+  <!-- No table -->
+</section>
+
+</body>
+</html>
